@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hangman</title>
+  <link rel="stylesheet" href="hangMan.css">
+</head>
+<body>
+  <div class="app" role="application" aria-label="Hangman word guessing game">
+    <header>
+      <h1>Hangman</h1>
+      <div class="controls">
+        <button id="newBtn" title="Start a new game (N)">New Game</button>
+        <button id="revealBtn" class="secondary" title="Reveal the word">Reveal</button>
+        <button id="helpBtn" class="ghost" title="How to play">Help</button>
+      </div>
+    </header>
+
+    <section class="game">
+      <div class="panel">
+        <h2>Word</h2>
+        <div id="word" class="word" aria-live="polite" aria-atomic="true"></div>
+        <div class="status">
+          <span class="badge">Lives: <strong id="lives">6</strong></span>
+          <span class="badge">Wrong: <strong id="wrong">—</strong></span>
+          <span class="badge">Category: <strong id="category">—</strong></span>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>Board</h2>
+        <div class="board">
+          <!-- Simple hangman figure (7 stages including base) -->
+          <svg viewBox="0 0 280 260" aria-hidden="true">
+            <!-- base -->
+            <line class="stroke" x1="15" y1="245" x2="265" y2="245"/>
+            <line class="stroke" x1="60" y1="245" x2="60" y2="30"/>
+            <line class="stroke" x1="58" y1="30" x2="180" y2="30"/>
+            <line class="stroke" x1="180" y1="30" x2="180" y2="60"/>
+            <!-- parts to reveal -->
+            <circle class="stroke hidden hm hm-1" cx="180" cy="85" r="22" fill="none"/>
+            <line class="stroke hidden hm hm-2" x1="180" y1="107" x2="180" y2="165"/>
+            <line class="stroke hidden hm hm-3" x1="180" y1="120" x2="155" y2="145"/>
+            <line class="stroke hidden hm hm-4" x1="180" y1="120" x2="205" y2="145"/>
+            <line class="stroke hidden hm hm-5" x1="180" y1="165" x2="160" y2="200"/>
+            <line class="stroke hidden hm hm-6" x1="180" y1="165" x2="200" y2="200"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Keyboard">
+      <h2>Guess a letter</h2>
+      <div id="keyboard" class="keyboard" role="group" aria-label="On-screen keyboard"></div>
+      <div class="footer">
+        <small>Tip: You can also use your physical keyboard.</small>
+        <small id="result" aria-live="polite"></small>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite"><div></div></div>
+
+  <dialog id="helpDialog">
+    <form method="dialog" style="background:#0e1635;color:#fff;border:1px solid #2a3a86;padding:18px;border-radius:16px;max-width:520px">
+      <h3 style="margin-top:0">How to play</h3>
+      <p>Guess the hidden word one letter at a time. You have <b id="helpLives">6</b> lives. Each wrong guess draws another part of the hangman. Win by revealing all letters before you run out of lives.</p>
+      <ul>
+        <li>Use your keyboard or tap the on-screen keys.</li>
+        <li>Press <kbd>N</kbd> for a new game, <kbd>R</kbd> to reveal.</li>
+      </ul>
+      <button style="margin-top:6px" autofocus>Got it</button>
+    </form>
+  </dialog>
+
+  <script src="hangMan.js"></script>
+</body>
+</html>
